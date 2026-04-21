@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="RideFlow — Book safe, verified rides with confidence. Premium ride booking with driver verification.">
+  <title>RideFlow — Premium Ride Booking</title>
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+
+  <style>
+    /* ── Auth Page Layout ── */
+    .auth-page {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 100vh;
+    }
+
+    /* ── Left Panel (Hero) ── */
+    .auth-hero {
+      background: var(--gradient-hero);
+      background-size: 200% 200%;
+      animation: gradientShift 10s ease infinite;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: var(--sp-12);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .auth-hero::before,
+    .auth-hero::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.15;
+    }
+    .auth-hero::before {
+      width: 300px; height: 300px;
+      background: white;
+      top: -80px; right: -60px;
+      animation: float 8s ease-in-out infinite;
+    }
+    .auth-hero::after {
+      width: 200px; height: 200px;
+      background: white;
+      bottom: -40px; left: -40px;
+      animation: float 6s ease-in-out infinite 1s;
+    }
+
+    .floating-shape {
+      position: absolute;
+      border-radius: 50%;
+      background: hsla(0, 0%, 100%, 0.1);
+      animation: float 7s ease-in-out infinite;
+    }
+    .floating-shape:nth-child(1) { width: 100px; height: 100px; top: 20%; left: 10%; animation-delay: 0s; }
+    .floating-shape:nth-child(2) { width: 60px; height: 60px; top: 60%; right: 15%; animation-delay: 2s; }
+    .floating-shape:nth-child(3) { width: 40px; height: 40px; bottom: 25%; left: 30%; animation-delay: 4s; }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      color: white;
+    }
+
+    .hero-logo {
+      font-family: var(--font-heading);
+      font-size: var(--fs-4xl);
+      font-weight: var(--fw-bold);
+      margin-bottom: var(--sp-4);
+      text-shadow: 0 2px 20px rgba(0,0,0,0.1);
+    }
+    .hero-logo span { opacity: 0.7; font-weight: var(--fw-normal); }
+
+    .hero-tagline {
+      font-size: var(--fs-lg);
+      opacity: 0.9;
+      max-width: 380px;
+      margin: 0 auto var(--sp-8);
+      line-height: var(--lh-loose);
+    }
+
+    .hero-features {
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-4);
+      text-align: left;
+    }
+    .hero-feature {
+      display: flex;
+      align-items: center;
+      gap: var(--sp-3);
+      font-size: var(--fs-base);
+      opacity: 0.9;
+    }
+    .hero-feature-icon {
+      width: 36px; height: 36px;
+      border-radius: var(--radius-lg);
+      background: hsla(0, 0%, 100%, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .hero-feature-icon svg { width: 18px; height: 18px; }
+
+    /* ── Right Panel (Form) ── */
+    .auth-form-panel {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: var(--sp-12);
+      background: var(--clr-bg);
+    }
+
+    .auth-form-container {
+      width: 100%;
+      max-width: 440px;
+    }
+
+    .auth-welcome {
+      margin-bottom: var(--sp-8);
+    }
+    .auth-welcome h2 {
+      font-size: var(--fs-2xl);
+      margin-bottom: var(--sp-2);
+    }
+    .auth-welcome p {
+      color: var(--clr-text-secondary);
+    }
+
+    /* ── Tabs ── */
+    .auth-tabs {
+      margin-bottom: var(--sp-8);
+    }
+    .auth-tabs .tab-btn {
+      flex: 1;
+      text-align: center;
+      padding: var(--sp-4);
+      font-size: var(--fs-md);
+    }
+
+    /* ── Role Selector ── */
+    .role-selector {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--sp-3);
+      margin-bottom: var(--sp-5);
+    }
+    .role-option {
+      padding: var(--sp-4);
+      border: 2px solid var(--clr-border);
+      border-radius: var(--radius-lg);
+      cursor: pointer;
+      text-align: center;
+      transition: all var(--duration-normal) var(--ease-out);
+      background: var(--clr-surface);
+    }
+    .role-option:hover {
+      border-color: var(--clr-primary-light);
+      background: var(--clr-primary-light);
+    }
+    .role-option.selected {
+      border-color: var(--clr-primary);
+      background: var(--clr-primary-light);
+      box-shadow: var(--shadow-glow);
+    }
+    .role-option-icon {
+      width: 32px; height: 32px;
+      margin: 0 auto var(--sp-2);
+      color: var(--clr-primary-dark);
+    }
+    .role-option-label {
+      font-weight: var(--fw-semibold);
+      font-size: var(--fs-sm);
+    }
+
+    .admin-code-group {
+      display: none;
+    }
+    .admin-code-group.visible {
+      display: block;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: var(--sp-4);
+      margin: var(--sp-6) 0;
+      color: var(--clr-text-muted);
+      font-size: var(--fs-sm);
+    }
+    .divider::before,
+    .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--clr-border);
+    }
+
+    .auth-footer {
+      text-align: center;
+      margin-top: var(--sp-6);
+      font-size: var(--fs-sm);
+      color: var(--clr-text-muted);
+    }
+    .auth-footer a {
+      color: var(--clr-primary-dark);
+      font-weight: var(--fw-semibold);
+      cursor: pointer;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 768px) {
+      .auth-page { grid-template-columns: 1fr; }
+      .auth-hero { display: none; }
+      .auth-form-panel { padding: var(--sp-6); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="auth-page">
+    <!-- Left: Hero Panel -->
+    <div class="auth-hero">
+      <div class="floating-shape"></div>
+      <div class="floating-shape"></div>
+      <div class="floating-shape"></div>
+
+      <div class="hero-content anim-fade-up">
+        <h1 class="hero-logo">Ride<span>Flow</span></h1>
+        <p class="hero-tagline">Book safe, verified rides with confidence. Your journey, our priority.</p>
+
+        <div class="hero-features stagger-children">
+          <div class="hero-feature">
+            <div class="hero-feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <span>Driver photo & plate verification</span>
+          </div>
+          <div class="hero-feature">
+            <div class="hero-feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <span>Real-time location tracking</span>
+          </div>
+          <div class="hero-feature">
+            <div class="hero-feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+            </div>
+            <span>UPI & Cash payment options</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: Form Panel -->
+    <div class="auth-form-panel">
+      <div class="auth-form-container anim-fade-left">
+        <div class="auth-welcome">
+          <h2>Welcome to <span class="gradient-text">RideFlow</span></h2>
+          <p>Sign in to continue or create a new account</p>
+        </div>
+
+        <!-- Tabs -->
+        <div class="auth-tabs">
+          <div class="tabs" id="auth-tab-container">
+            <button class="tab-btn active" data-tab="login-panel" id="tab-login">Sign In</button>
+            <button class="tab-btn" data-tab="register-panel" id="tab-register">Create Account</button>
+          </div>
+        </div>
+
+        <!-- Login Form -->
+        <div class="tab-panel active" id="login-panel">
+          <form id="login-form" onsubmit="return false;">
+            <div class="form-group form-input-icon">
+              <span class="input-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              </span>
+              <input type="email" class="form-input" id="login-email" placeholder="Email address" required autocomplete="email">
+              <span class="form-error" id="login-email-error">Please enter a valid email</span>
+            </div>
+
+            <div class="form-group form-input-icon">
+              <span class="input-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              </span>
+              <input type="password" class="form-input" id="login-password" placeholder="Password" required autocomplete="current-password">
+              <span class="form-error" id="login-password-error">Password is required</span>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg btn-block" id="login-btn">
+              Sign In
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </form>
+        </div>
+
+        <!-- Register Form -->
+        <div class="tab-panel" id="register-panel">
+          <form id="register-form" onsubmit="return false;">
+            <div class="form-group form-input-icon">
+              <span class="input-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              </span>
+              <input type="text" class="form-input" id="reg-name" placeholder="Full name" required>
+              <span class="form-error" id="reg-name-error">Name must be at least 2 characters</span>
+            </div>
+
+            <div class="form-group form-input-icon">
+              <span class="input-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              </span>
+              <input type="email" class="form-input" id="reg-email" placeholder="Email address" required>
+              <span class="form-error" id="reg-email-error">Please enter a valid email</span>
+            </div>
+
+            <div class="form-group form-input-icon">
+              <span class="input-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </span>
+              <input type="tel" class="form-input" id="reg-phone" placeholder="Phone number" required>
+              <span class="form-error" id="reg-phone-error">Please enter a valid 10-digit number</span>
+            </div>
+
+            <div class="form-group form-input-icon">
+              <span class="input-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              </span>
+              <input type="password" class="form-input" id="reg-password" placeholder="Password (min 6 chars)" required>
+              <span class="form-error" id="reg-password-error">Password must be at least 6 characters</span>
+            </div>
+
+            <!-- Role Selector -->
+            <div class="form-group">
+              <label class="form-label">I want to</label>
+              <div class="role-selector" id="role-selector">
+                <div class="role-option selected" data-role="rider" id="role-rider">
+                  <div class="role-option-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                  </div>
+                  <div class="role-option-label">Book Rides</div>
+                </div>
+                <div class="role-option" data-role="admin" id="role-admin">
+                  <div class="role-option-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                  </div>
+                  <div class="role-option-label">Admin Panel</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group admin-code-group" id="admin-code-group">
+              <label class="form-label">Admin Secret Code</label>
+              <input type="password" class="form-input" id="reg-admin-code" placeholder="Enter admin code">
+              <span class="form-error" id="reg-admin-error">Invalid admin code</span>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg btn-block" id="register-btn">
+              Create Account
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </form>
+        </div>
+
+        <div class="auth-footer" id="auth-footer">
+          Don't have an account? <a id="switch-to-register">Create one</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container"></div>
+
+  <!-- Scripts -->
+  <script src="js/storage.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    // ── Init ──
+    initStorage();
+
+    // ── Tab Management ──
+    const footer = document.getElementById('auth-footer');
+    const tabLogin = document.getElementById('tab-login');
+    const tabRegister = document.getElementById('tab-register');
+    const loginPanel = document.getElementById('login-panel');
+    const registerPanel = document.getElementById('register-panel');
+
+    function switchTab(tab) {
+      tabLogin.classList.remove('active');
+      tabRegister.classList.remove('active');
+      loginPanel.classList.remove('active');
+      registerPanel.classList.remove('active');
+
+      if (tab === 'login') {
+        tabLogin.classList.add('active');
+        loginPanel.classList.add('active');
+      } else {
+        tabRegister.classList.add('active');
+        registerPanel.classList.add('active');
+      }
+      updateFooter();
+    }
+
+    tabLogin.addEventListener('click', () => switchTab('login'));
+    tabRegister.addEventListener('click', () => switchTab('register'));
+
+    function updateFooter() {
+      const isLogin = tabLogin.classList.contains('active');
+      footer.innerHTML = isLogin
+        ? `Don't have an account? <a id="switch-to-register">Create one</a>`
+        : `Already have an account? <a id="switch-to-login">Sign in</a>`;
+
+      footer.querySelector('a').addEventListener('click', () => {
+        switchTab(isLogin ? 'register' : 'login');
+      });
+    }
+
+    // ── Role Selector ──
+    let selectedRole = 'rider';
+    const roleOptions = document.querySelectorAll('.role-option');
+    const adminCodeGroup = document.getElementById('admin-code-group');
+
+    roleOptions.forEach(opt => {
+      opt.addEventListener('click', () => {
+        roleOptions.forEach(o => o.classList.remove('selected'));
+        opt.classList.add('selected');
+        selectedRole = opt.dataset.role;
+        if (selectedRole === 'admin') {
+          adminCodeGroup.classList.add('visible');
+        } else {
+          adminCodeGroup.classList.remove('visible');
+        }
+      });
+    });
+
+    // ── Login ──
+    document.getElementById('login-form').addEventListener('submit', async () => {
+      const email = document.getElementById('login-email').value;
+      const password = document.getElementById('login-password').value;
+
+      // Clear errors
+      document.querySelectorAll('.form-error').forEach(e => e.classList.remove('visible'));
+      document.querySelectorAll('.form-input').forEach(i => i.classList.remove('error'));
+
+      const btn = document.getElementById('login-btn');
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner"></span> Signing in…';
+
+      const result = await Auth.login(email, password);
+
+      if (!result.ok) {
+        Utils.showToast(result.error, 'error');
+        btn.disabled = false;
+        btn.innerHTML = 'Sign In <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>';
+        return;
+      }
+
+      Utils.showToast('Welcome back! Redirecting…', 'success');
+      setTimeout(() => {
+        if (result.user.role === 'admin') {
+          window.location.href = 'admin.html';
+        } else {
+          window.location.href = 'rider.html';
+        }
+      }, 800);
+    });
+
+    // ── Register ──
+    document.getElementById('register-form').addEventListener('submit', async () => {
+      const name = document.getElementById('reg-name').value;
+      const email = document.getElementById('reg-email').value;
+      const phone = document.getElementById('reg-phone').value;
+      const password = document.getElementById('reg-password').value;
+      const adminCode = document.getElementById('reg-admin-code').value;
+
+      // Clear errors
+      document.querySelectorAll('.form-error').forEach(e => e.classList.remove('visible'));
+      document.querySelectorAll('.form-input').forEach(i => i.classList.remove('error'));
+
+      let hasError = false;
+
+      if (name.trim().length < 2) {
+        document.getElementById('reg-name-error').classList.add('visible');
+        document.getElementById('reg-name').classList.add('error');
+        hasError = true;
+      }
+      if (!Utils.isValidEmail(email)) {
+        document.getElementById('reg-email-error').classList.add('visible');
+        document.getElementById('reg-email').classList.add('error');
+        hasError = true;
+      }
+      if (!Utils.isValidPhone(phone)) {
+        document.getElementById('reg-phone-error').classList.add('visible');
+        document.getElementById('reg-phone').classList.add('error');
+        hasError = true;
+      }
+      if (!Utils.isValidPassword(password)) {
+        document.getElementById('reg-password-error').classList.add('visible');
+        document.getElementById('reg-password').classList.add('error');
+        hasError = true;
+      }
+
+      if (selectedRole === 'admin') {
+        const config = Storage.getConfig();
+        if (adminCode !== config.adminCode) {
+          document.getElementById('reg-admin-error').classList.add('visible');
+          document.getElementById('reg-admin-code').classList.add('error');
+          hasError = true;
+        }
+      }
+
+      if (hasError) return;
+
+      const btn = document.getElementById('register-btn');
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner"></span> Creating account…';
+
+      const result = await Auth.register({
+        name, email, phone, password, role: selectedRole
+      });
+
+      if (!result.ok) {
+        Utils.showToast(result.error, 'error');
+        btn.disabled = false;
+        btn.innerHTML = 'Create Account <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>';
+        return;
+      }
+
+      Utils.showToast('Account created successfully!', 'success');
+
+      // Auto-login
+      const loginResult = await Auth.login(email, password);
+      setTimeout(() => {
+        if (selectedRole === 'admin') {
+          window.location.href = 'admin.html';
+        } else {
+          window.location.href = 'rider.html';
+        }
+      }, 800);
+    });
+
+    // ── Check existing session ──
+    const session = Auth.getSession();
+    if (session) {
+      window.location.href = session.role === 'admin' ? 'admin.html' : 'rider.html';
+    }
+  </script>
+</body>
+</html>

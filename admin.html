@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="RideFlow Admin Dashboard — Manage users, drivers, rides, and transactions.">
+  <title>RideFlow — Admin Dashboard</title>
+
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+  <div class="admin-layout">
+    <!-- Sidebar -->
+    <aside class="admin-sidebar">
+      <div class="sidebar-brand">
+        <div class="sidebar-brand-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div class="sidebar-brand-text">Ride<span>Flow</span></div>
+      </div>
+      <div style="padding: 0 var(--sp-3); margin-bottom: var(--sp-6);">
+        <span class="badge badge-secondary">Admin Panel</span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a class="nav-item active" data-section="dashboard">
+          <span class="nav-item-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></span>
+          <span class="nav-item-label">Dashboard</span>
+        </a>
+        <a class="nav-item" data-section="users">
+          <span class="nav-item-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+          <span class="nav-item-label">Users</span>
+        </a>
+        <a class="nav-item" data-section="drivers">
+          <span class="nav-item-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-2-2.2-3.3C13 5.6 12 5 11 5H7c-1 0-2 .6-2.8 1.7C3.3 8 2 10 2 10S.7 10.6.5 11.1C-.3 11.3-1 12.1-1 13v3c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg></span>
+          <span class="nav-item-label">Drivers</span>
+        </a>
+        <a class="nav-item" data-section="rides">
+          <span class="nav-item-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+          <span class="nav-item-label">Rides</span>
+        </a>
+        <a class="nav-item" data-section="transactions">
+          <span class="nav-item-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span>
+          <span class="nav-item-label">Transactions</span>
+        </a>
+        <a class="nav-item" data-section="settings">
+          <span class="nav-item-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>
+          <span class="nav-item-label">Settings</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a class="nav-item" id="admin-logout">
+          <span class="nav-item-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></span>
+          <span class="nav-item-label">Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="admin-main">
+      <header class="admin-header">
+        <div class="admin-header-left">
+          <h3 id="admin-page-title">Dashboard</h3>
+        </div>
+        <div class="admin-header-right">
+          <span class="text-sm text-muted" id="admin-greeting"></span>
+          <div class="avatar" id="admin-avatar"></div>
+        </div>
+      </header>
+
+      <div class="admin-page-content">
+
+        <!-- ═══════ DASHBOARD ═══════ -->
+        <div class="admin-section active" id="section-dashboard">
+          <div class="stats-grid stagger-children" id="stats-grid"></div>
+          <div class="dashboard-grid">
+            <div class="chart-container">
+              <div class="chart-header">
+                <h4>Revenue (Last 7 Days)</h4>
+                <span class="badge badge-success" id="revenue-trend"></span>
+              </div>
+              <canvas id="revenue-chart" class="chart-canvas"></canvas>
+            </div>
+            <div class="activity-feed">
+              <h4>Recent Activity</h4>
+              <div id="activity-list"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ═══════ USERS ═══════ -->
+        <div class="admin-section" id="section-users">
+          <div class="section-header">
+            <h2>User Management</h2>
+          </div>
+          <div class="toolbar">
+            <div class="search-box" style="flex:1; max-width: 300px;">
+              <span class="search-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
+              <input type="text" class="form-input" id="user-search" placeholder="Search users…">
+            </div>
+            <select class="form-input form-select" id="user-status-filter" style="width: 160px;">
+              <option value="all">All Status</option>
+              <option value="active">Active</option>
+              <option value="suspended">Suspended</option>
+            </select>
+          </div>
+          <div id="users-table-container"></div>
+        </div>
+
+        <!-- ═══════ DRIVERS ═══════ -->
+        <div class="admin-section" id="section-drivers">
+          <div class="section-header">
+            <h2>Driver Management</h2>
+            <button class="btn btn-primary" id="add-driver-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Add Driver
+            </button>
+          </div>
+          <div id="drivers-table-container"></div>
+        </div>
+
+        <!-- ═══════ RIDES ═══════ -->
+        <div class="admin-section" id="section-rides">
+          <div class="section-header">
+            <h2>Ride Management</h2>
+          </div>
+          <div class="toolbar">
+            <div class="search-box" style="flex:1; max-width: 300px;">
+              <span class="search-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
+              <input type="text" class="form-input" id="ride-search" placeholder="Search rides…">
+            </div>
+            <select class="form-input form-select" id="ride-status-filter" style="width: 180px;">
+              <option value="all">All Status</option>
+              <option value="completed">Completed</option>
+              <option value="cancelled">Cancelled</option>
+              <option value="in_progress">In Progress</option>
+              <option value="verification_failed">Verification Failed</option>
+            </select>
+          </div>
+          <div id="rides-table-container"></div>
+        </div>
+
+        <!-- ═══════ TRANSACTIONS ═══════ -->
+        <div class="admin-section" id="section-transactions">
+          <div class="section-header">
+            <h2>Transaction Logs</h2>
+            <button class="btn btn-secondary" id="export-csv-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Export CSV
+            </button>
+          </div>
+          <div class="tx-summary" id="tx-summary"></div>
+          <div class="toolbar">
+            <select class="form-input form-select" id="tx-method-filter" style="width: 160px;">
+              <option value="all">All Methods</option>
+              <option value="cash">Cash</option>
+              <option value="upi">UPI</option>
+            </select>
+          </div>
+          <div id="transactions-table-container"></div>
+        </div>
+
+        <!-- ═══════ SETTINGS ═══════ -->
+        <div class="admin-section" id="section-settings">
+          <div class="section-header">
+            <h2>Settings</h2>
+          </div>
+          <div class="card" style="max-width: 600px;">
+            <h4 style="margin-bottom: var(--sp-6);">Fare Configuration</h4>
+            <form id="settings-form" onsubmit="return false;">
+              <div class="form-group">
+                <label class="form-label">Base Fare (₹)</label>
+                <input type="number" class="form-input" id="cfg-base-fare" min="0" step="1">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Per KM Rate (₹)</label>
+                <input type="number" class="form-input" id="cfg-per-km" min="0" step="0.5">
+              </div>
+              <h5 style="margin: var(--sp-4) 0;">Vehicle Multipliers</h5>
+              <div class="driver-form-row">
+                <div class="form-group">
+                  <label class="form-label">Mini</label>
+                  <input type="number" class="form-input" id="cfg-mult-mini" min="0.5" step="0.1">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Sedan</label>
+                  <input type="number" class="form-input" id="cfg-mult-sedan" min="0.5" step="0.1">
+                </div>
+              </div>
+              <div class="driver-form-row">
+                <div class="form-group">
+                  <label class="form-label">SUV</label>
+                  <input type="number" class="form-input" id="cfg-mult-suv" min="0.5" step="0.1">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Premium</label>
+                  <input type="number" class="form-input" id="cfg-mult-premium" min="0.5" step="0.1">
+                </div>
+              </div>
+              <div class="form-group" style="margin-top: var(--sp-4);">
+                <label class="form-label">Admin Secret Code</label>
+                <input type="text" class="form-input" id="cfg-admin-code">
+              </div>
+              <button type="submit" class="btn btn-primary" id="save-settings-btn">Save Settings</button>
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Driver Modal -->
+  <div class="modal-overlay" id="add-driver-modal">
+    <div class="modal">
+      <button class="modal-close" onclick="Utils.closeModal('add-driver-modal')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <h3 class="modal-title">Add New Driver</h3>
+      <p class="modal-subtitle">Enter driver details below</p>
+      <form id="add-driver-form" onsubmit="return false;">
+        <div class="form-group">
+          <label class="form-label">Full Name</label>
+          <input type="text" class="form-input" id="drv-name" required placeholder="Driver name">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Phone</label>
+          <input type="tel" class="form-input" id="drv-phone" required placeholder="10-digit phone">
+        </div>
+        <div class="driver-form-row">
+          <div class="form-group">
+            <label class="form-label">Vehicle Model</label>
+            <input type="text" class="form-input" id="drv-vehicle" required placeholder="e.g. Honda City">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Number Plate</label>
+            <input type="text" class="form-input" id="drv-plate" required placeholder="e.g. KA-01-AB-1234">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Vehicle Type</label>
+          <select class="form-input form-select" id="drv-type">
+            <option value="mini">Mini</option>
+            <option value="sedan">Sedan</option>
+            <option value="suv">SUV</option>
+            <option value="premium">Premium</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block" id="save-driver-btn">Add Driver</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal -->
+  <div class="modal-overlay" id="confirm-modal">
+    <div class="modal" style="text-align: center;">
+      <h3 class="modal-title" id="confirm-title">Confirm Action</h3>
+      <p class="modal-subtitle" id="confirm-text">Are you sure?</p>
+      <div style="display: flex; gap: var(--sp-3); margin-top: var(--sp-6);">
+        <button class="btn btn-secondary btn-block" onclick="Utils.closeModal('confirm-modal')">Cancel</button>
+        <button class="btn btn-danger btn-block" id="confirm-action-btn">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container"></div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/ride-history.js"></script>
+  <script src="js/admin-app.js"></script>
+</body>
+</html>

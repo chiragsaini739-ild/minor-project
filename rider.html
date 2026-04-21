@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="RideFlow Rider Dashboard — Book rides, track drivers, manage your profile.">
+  <title>RideFlow — Book a Ride</title>
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/rider.css">
+</head>
+<body>
+
+  <div class="rider-layout" id="rider-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="sidebar-brand-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+        </div>
+        <div class="sidebar-brand-text">Ride<span>Flow</span></div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a class="nav-item active" data-section="book" id="nav-book">
+          <span class="nav-item-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+          <span class="nav-item-label">Book Ride</span>
+        </a>
+        <a class="nav-item" data-section="rides" id="nav-rides">
+          <span class="nav-item-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg></span>
+          <span class="nav-item-label">My Rides</span>
+        </a>
+        <a class="nav-item" data-section="profile" id="nav-profile">
+          <span class="nav-item-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+          <span class="nav-item-label">Profile</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a class="nav-item" id="logout-btn">
+          <span class="nav-item-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></span>
+          <span class="nav-item-label">Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-content">
+      <!-- Header -->
+      <header class="top-header">
+        <div class="header-left">
+          <button class="menu-toggle btn-icon" id="menu-toggle">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div class="header-greeting">
+            <h3 id="greeting-text">Good evening</h3>
+            <p id="greeting-subtitle">Where would you like to go?</p>
+          </div>
+        </div>
+        <div class="header-right">
+          <button class="btn-icon notif-btn btn-ghost" title="Notifications">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <span class="notif-dot"></span>
+          </button>
+          <div class="avatar" id="header-avatar"></div>
+        </div>
+      </header>
+
+      <!-- Page Content -->
+      <div class="page-content">
+
+        <!-- ═══════ BOOK RIDE ═══════ -->
+        <div class="section active" id="section-book">
+          <div class="booking-layout">
+            <!-- Left Panel -->
+            <div class="booking-panel anim-fade-left">
+              <div class="card">
+                <h3 style="margin-bottom: var(--sp-5)" class="card-title">Book a Ride</h3>
+
+                <!-- Location Inputs -->
+                <div class="location-inputs">
+                  <div class="route-connector"></div>
+
+                  <div class="location-input-group" style="margin-bottom: var(--sp-4); position: relative;">
+                    <div class="location-dot pickup"></div>
+                    <input type="text" class="form-input" id="pickup-input" placeholder="Where from?" autocomplete="off">
+                    <div class="autocomplete-dropdown" id="pickup-dropdown"></div>
+                  </div>
+
+                  <div class="location-input-group" style="position: relative;">
+                    <div class="location-dot dest"></div>
+                    <input type="text" class="form-input" id="dest-input" placeholder="Where to?" autocomplete="off">
+                    <div class="autocomplete-dropdown" id="dest-dropdown"></div>
+                  </div>
+                </div>
+
+                <button class="current-location-btn" id="use-current-loc">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg>
+                  Use current location
+                </button>
+              </div>
+
+              <!-- Vehicle Selector -->
+              <div class="card vehicle-selector">
+                <div class="vehicle-selector-title">Choose Vehicle</div>
+                <div class="vehicle-options" id="vehicle-options">
+                  <div class="vehicle-option selected" data-type="mini">
+                    <div class="vehicle-icon">🚗</div>
+                    <div class="vehicle-name">Mini</div>
+                    <div class="vehicle-price" id="price-mini">---</div>
+                    <div class="vehicle-capacity">4 seats</div>
+                  </div>
+                  <div class="vehicle-option" data-type="sedan">
+                    <div class="vehicle-icon">🚙</div>
+                    <div class="vehicle-name">Sedan</div>
+                    <div class="vehicle-price" id="price-sedan">---</div>
+                    <div class="vehicle-capacity">4 seats</div>
+                  </div>
+                  <div class="vehicle-option" data-type="suv">
+                    <div class="vehicle-icon">🚐</div>
+                    <div class="vehicle-name">SUV</div>
+                    <div class="vehicle-price" id="price-suv">---</div>
+                    <div class="vehicle-capacity">6 seats</div>
+                  </div>
+                  <div class="vehicle-option" data-type="premium">
+                    <div class="vehicle-icon">✨</div>
+                    <div class="vehicle-name">Premium</div>
+                    <div class="vehicle-price" id="price-premium">---</div>
+                    <div class="vehicle-capacity">4 seats</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Fare Estimate -->
+              <div class="fare-estimate" id="fare-estimate" style="display: none;">
+                <div>
+                  <div class="fare-estimate-label">Estimated Fare</div>
+                  <div class="fare-estimate-value" id="fare-value">---</div>
+                </div>
+                <div>
+                  <div class="fare-estimate-label">Distance</div>
+                  <div style="font-weight: var(--fw-semibold)" id="distance-value">---</div>
+                </div>
+              </div>
+
+              <!-- Find Ride Button -->
+              <button class="btn btn-primary btn-lg btn-block" id="find-ride-btn" disabled>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                Find a Ride
+              </button>
+
+              <!-- Active Ride Panel (replaces booking when ride is active) -->
+              <div class="active-ride-panel" id="active-ride-panel">
+                <div class="driver-info-card" id="active-driver-info"></div>
+                <div class="ride-progress" id="ride-progress">
+                  <div style="display:flex; justify-content:space-between; align-items:center">
+                    <span style="font-weight: var(--fw-semibold)">Ride in progress</span>
+                    <span id="ride-eta" class="text-sm text-muted">Calculating…</span>
+                  </div>
+                  <div class="ride-progress-bar">
+                    <div class="ride-progress-fill" id="ride-progress-fill" style="width: 0%"></div>
+                  </div>
+                </div>
+                <div class="ride-actions">
+                  <button class="btn btn-danger btn-block" id="cancel-ride-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                    Cancel Ride
+                  </button>
+                  <button class="btn btn-secondary" id="sos-btn" style="background: var(--clr-danger); color: white; flex-shrink:0; width: 48px;" title="Emergency SOS">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Map -->
+            <div class="map-container anim-fade-right">
+              <div id="rider-map"></div>
+              <div class="searching-overlay" id="searching-overlay">
+                <div class="searching-pulse">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                </div>
+                <div class="searching-text">Finding your driver…</div>
+                <div class="searching-subtext">This usually takes a few seconds</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ═══════ RIDE COMPLETION ═══════ -->
+        <div class="section" id="section-complete">
+          <div class="completion-card card anim-scale-in">
+            <div class="completion-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <h2>Ride Completed!</h2>
+            <p class="text-muted" style="margin-bottom: var(--sp-6)">Thanks for riding with RideFlow</p>
+
+            <div id="completion-fare-summary"></div>
+            <div id="completion-payment-info"></div>
+
+            <div class="rating-section">
+              <h4>Rate your ride</h4>
+              <div class="star-rating" id="ride-rating">
+                <span class="star" data-value="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
+                <span class="star" data-value="2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
+                <span class="star" data-value="3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
+                <span class="star" data-value="4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
+                <span class="star" data-value="5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
+              </div>
+            </div>
+
+            <button class="btn btn-primary btn-lg btn-block" id="book-another-btn">Book Another Ride</button>
+          </div>
+        </div>
+
+        <!-- ═══════ MY RIDES ═══════ -->
+        <div class="section" id="section-rides">
+          <h2 style="margin-bottom: var(--sp-2)">My Rides</h2>
+          <p class="text-muted" style="margin-bottom: var(--sp-6)">Your complete ride history</p>
+
+          <div class="ride-history-filters">
+            <button class="pill active" data-filter="all" id="filter-all">All</button>
+            <button class="pill" data-filter="completed" id="filter-completed">Completed</button>
+            <button class="pill" data-filter="cancelled" id="filter-cancelled">Cancelled</button>
+            <button class="pill" data-filter="verification_failed" id="filter-failed">Failed Verification</button>
+          </div>
+
+          <div class="ride-history-list" id="ride-history-list"></div>
+        </div>
+
+        <!-- ═══════ PROFILE ═══════ -->
+        <div class="section" id="section-profile">
+          <h2 style="margin-bottom: var(--sp-6)">My Profile</h2>
+
+          <div class="card profile-card" id="profile-card">
+            <div class="profile-header">
+              <div class="avatar avatar-xl" id="profile-avatar"></div>
+              <div>
+                <h3 id="profile-name"></h3>
+                <p class="text-muted" id="profile-email"></p>
+                <p class="text-muted" id="profile-phone"></p>
+              </div>
+            </div>
+
+            <form id="profile-form" onsubmit="return false;">
+              <div class="form-group">
+                <label class="form-label">Full Name</label>
+                <input type="text" class="form-input" id="edit-name">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Phone Number</label>
+                <input type="tel" class="form-input" id="edit-phone">
+              </div>
+              <button type="submit" class="btn btn-primary" id="save-profile-btn">Save Changes</button>
+            </form>
+
+            <div class="profile-stats">
+              <div class="profile-stat">
+                <div class="profile-stat-value" id="stat-rides">0</div>
+                <div class="profile-stat-label">Total Rides</div>
+              </div>
+              <div class="profile-stat">
+                <div class="profile-stat-value" id="stat-spent">₹0</div>
+                <div class="profile-stat-label">Total Spent</div>
+              </div>
+              <div class="profile-stat">
+                <div class="profile-stat-value" id="stat-since">-</div>
+                <div class="profile-stat-label">Member Since</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top: var(--sp-6); max-width: 600px;">
+            <h4 style="margin-bottom: var(--sp-4)">Payment Methods</h4>
+            <div id="profile-payment-methods"></div>
+          </div>
+        </div>
+
+      </div><!-- /page-content -->
+    </div><!-- /main-content -->
+  </div><!-- /rider-layout -->
+
+  <!-- Verification Modal -->
+  <div class="modal-overlay" id="verification-modal">
+    <div class="modal"></div>
+  </div>
+
+  <!-- Cancel Confirmation Modal -->
+  <div class="modal-overlay" id="cancel-modal">
+    <div class="modal" style="text-align: center;">
+      <h3 class="modal-title">Cancel Ride?</h3>
+      <p class="modal-subtitle">Are you sure you want to cancel this ride?</p>
+      <div style="display: flex; gap: var(--sp-3); margin-top: var(--sp-6);">
+        <button class="btn btn-secondary btn-block" onclick="Utils.closeModal('cancel-modal')">Keep Ride</button>
+        <button class="btn btn-danger btn-block" id="confirm-cancel-btn">Yes, Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Payment Selection Modal -->
+  <div class="modal-overlay" id="payment-modal">
+    <div class="modal">
+      <button class="modal-close" onclick="Utils.closeModal('payment-modal')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <h3 class="modal-title">Payment</h3>
+      <p class="modal-subtitle">Choose how you'd like to pay</p>
+      <div id="payment-selector-container"></div>
+      <div id="payment-fare-container" style="margin-top: var(--sp-4);"></div>
+      <button class="btn btn-primary btn-lg btn-block" id="confirm-payment-btn" style="margin-top: var(--sp-4);">
+        Confirm Payment
+      </button>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container"></div>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <!-- App Scripts -->
+  <script src="js/storage.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/verification.js"></script>
+  <script src="js/payments.js"></script>
+  <script src="js/ride-history.js"></script>
+  <script src="js/rider-app.js"></script>
+</body>
+</html>
